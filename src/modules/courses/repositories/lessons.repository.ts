@@ -12,7 +12,12 @@ export class LessonsRepository implements ILessonRepository {
   ) { }
 
   async create(data: Partial<LessonEntity>): Promise<LessonEntity> {
-    const created = new this.lessonModel(data);
+    // Convert topicId string to ObjectId for proper storage
+    const dataToSave = {
+      ...data,
+      topicId: data.topicId ? new Types.ObjectId(data.topicId) : undefined,
+    };
+    const created = new this.lessonModel(dataToSave);
     const saved = await created.save();
     return this.toEntity(saved);
   }

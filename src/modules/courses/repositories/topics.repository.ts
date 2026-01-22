@@ -12,7 +12,12 @@ export class TopicsRepository implements ITopicRepository {
   ) { }
 
   async create(data: Partial<TopicEntity>): Promise<TopicEntity> {
-    const created = new this.topicModel(data);
+    // Convert courseId string to ObjectId for proper storage
+    const dataToSave = {
+      ...data,
+      courseId: data.courseId ? new Types.ObjectId(data.courseId) : undefined,
+    };
+    const created = new this.topicModel(dataToSave);
     const saved = await created.save();
     return this.toEntity(saved);
   }

@@ -98,7 +98,7 @@ export class CoursesController {
     return this.coursesService.createTopic(createTopicDto);
   }
 
-  @Get(':courseId/topics')
+  @Get('by-course/:courseId/topics')
   @ApiOperation({ summary: 'Get all topics for a course' })
   @ApiParam({ name: 'courseId', description: 'Course ID' })
   @ApiResponse({
@@ -151,7 +151,7 @@ export class CoursesController {
     return this.coursesService.createLesson(createLessonDto);
   }
 
-  @Get('topics/:topicId/lessons')
+  @Get('topics/:topicId/all-lessons')
   @ApiOperation({ summary: 'Get all lessons for a topic' })
   @ApiParam({ name: 'topicId', description: 'Topic ID' })
   @ApiResponse({
